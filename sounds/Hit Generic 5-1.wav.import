@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://nlktiiscl46k"
+path="res://.godot/imported/Hit Generic 5-1.wav-1f7dd37544aeb4e60acf598bcd94648b.sample"
+
+[deps]
+
+source_file="res://sounds/Hit Generic 5-1.wav"
+dest_files=["res://.godot/imported/Hit Generic 5-1.wav-1f7dd37544aeb4e60acf598bcd94648b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

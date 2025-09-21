@@ -1,0 +1,82 @@
+[gd_scene load_steps=14 format=3 uid="uid://b2rvxus3xb50o"]
+
+[ext_resource type="Script" uid="uid://cvp5r66v2ef6k" path="res://dog.gd" id="1_kb3ao"]
+[ext_resource type="AudioStream" uid="uid://gbkhok5hn1c4" path="res://sounds/Footsteps_Gravel_Walk_10.wav" id="2_dunbu"]
+[ext_resource type="Texture2D" uid="uid://btguj2tn4ll5e" path="res://images/dog_front.png" id="2_pq3vt"]
+[ext_resource type="Texture2D" uid="uid://bidi3vv4hnax1" path="res://images/dog_back.png" id="3_ad4jp"]
+[ext_resource type="AudioStream" uid="uid://bxubh4avetow4" path="res://sounds/Punch 2-1.wav" id="3_dfh6p"]
+[ext_resource type="Texture2D" uid="uid://bgaypaa73g015" path="res://images/orange.png" id="3_ngebd"]
+[ext_resource type="AudioStream" uid="uid://umuqrb0rxdl1" path="res://sounds/Stab 4-1.wav" id="4_40pg0"]
+[ext_resource type="Texture2D" uid="uid://ei4d8yrs0vfr" path="res://images/red.png" id="4_jurjn"]
+[ext_resource type="Texture2D" uid="uid://bmc42iydv267s" path="res://images/dog_left.png" id="4_lyo8i"]
+[ext_resource type="Texture2D" uid="uid://bm4oip5jj4xof" path="res://images/dog_right.png" id="5_jqx0s"]
+[ext_resource type="Script" uid="uid://c1itl777gsty" path="res://health.gd" id="8_ad4jp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kb3ao"]
+radius = 11.0
+height = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c5eso"]
+radius = 128.0
+
+[node name="Dog" type="CharacterBody2D"]
+script = ExtResource("1_kb3ao")
+footstep_streams = Array[AudioStream]([ExtResource("2_dunbu")])
+sfx_hit = ExtResource("3_dfh6p")
+sfx_ko = ExtResource("4_40pg0")
+step_dist_patrol = 40.0
+
+[node name="SpriteFront" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("2_pq3vt")
+
+[node name="SpriteBack" type="Sprite2D" parent="."]
+texture = ExtResource("3_ad4jp")
+
+[node name="SpriteLeft" type="Sprite2D" parent="."]
+position = Vector2(-1, 0)
+texture = ExtResource("4_lyo8i")
+
+[node name="SpriteRight" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("5_jqx0s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 15)
+shape = SubResource("CapsuleShape2D_kb3ao")
+
+[node name="FieldOfView" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FieldOfView"]
+shape = SubResource("CircleShape2D_c5eso")
+
+[node name="Exclamation" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -10)
+
+[node name="SightRay" type="RayCast2D" parent="."]
+visible = false
+enabled = false
+
+[node name="ExclaOrange" type="Sprite2D" parent="."]
+position = Vector2(0, -41)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ngebd")
+
+[node name="ExclaRed" type="Sprite2D" parent="."]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_jurjn")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("8_ad4jp")
+metadata/_custom_type_script = "uid://c1itl777gsty"
+
+[node name="Footsteps" type="AudioStreamPlayer2D" parent="."]
+max_distance = 800.0
+bus = &"Footsteps"
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="."]
+max_distance = 800.0
+bus = &"SFX"

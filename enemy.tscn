@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://b3x6doxuse05r"]
+
+[node name="Dog" type="CharacterBody2D"]
